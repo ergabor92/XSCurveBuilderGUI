@@ -1,4 +1,4 @@
-# CurveBuilderGUI
+# XSCurveBuilderGUI
 
 **Processing of 1D integrated X-ray scattering curves (SAXS/WAXS) in MATLAB**
 

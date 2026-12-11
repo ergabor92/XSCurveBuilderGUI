@@ -428,7 +428,12 @@ Type a project name (optional). It is prepended to every exported file name; for
 
 ### 7.2 What gets saved
 
-Each file contains all samples of the listed types together. Options for distances that were not used are greyed out.
+Options for distances that were not used are greyed out. Under **Write curves as** you choose how the curves (raw, subtracted, rebinned/smoothed and merged) are written; you can tick both:
+
+- **All curves in one file** (default) — one file per output type with all samples side by side, as listed in the table below.
+- **One file per curve** — a separate file for every sample, named **TYPE_SAMPLENAME.dat** (with the project prefix in front), e.g. run042_subtracted_lowQ_BSA.dat, run042_SAXS_merged_BSA.dat or raw_highQ_buffer.dat. TYPE is the name of the combined file without .dat. Each file has three columns: q, I and I_error.
+
+> **Note:** In the file name, characters other than letters, digits, "_", "-" and "." in the sample name become "_". If two samples have the same name, the second file gets _2, the third _3, and so on. The master table, the .mat file and the workspace export are not affected by this choice.
 
 | Option / file | Contents | Column layout |
 |---|---|---|
@@ -456,7 +461,7 @@ Tick **Export to MATLAB workspace** to load the arrays into the MATLAB base work
 
 ### 7.4 Saving and closing
 
-Click **Save Selected**. The dialog closes automatically on success and the log reports how many files were written (and whether the workspace export was done). If nothing is ticked the dialog stays open with a warning.
+Click **Save Selected**. The dialog closes automatically on success and the log reports how many files were written (and whether the workspace export was done). If nothing is ticked, or curves are ticked but neither option under Write curves as, the dialog stays open with a warning.
 
 ## 8 Step-by-Step Workflow
 
@@ -514,6 +519,7 @@ Follow these steps from raw .dat files to exported merged profiles.
 
 - Click **Save / Export**. Enter a Project name (letters, digits, underscores) to prefix all file names.
 - Choose the output q unit (nm⁻¹ or Å⁻¹) and tick the outputs you want.
+- Under **Write curves as**, tick **All curves in one file**, **One file per curve**, or both.
 - Tick **Export to MATLAB workspace** to load the data directly into MATLAB variables.
 - Click **Save Selected**. The dialog closes automatically.
 
@@ -820,6 +826,8 @@ doSave() builds local copies of the per-distance arrays guarded by S.haslowQ / h
 | Per-sample q (q is a matrix, or forcePerSample = true) | q_Name1 Name1 Name1_error q_Name2 ... | q1 I1 dI1 q2 I2 dI2 ... |
 
 Merged files are always written with forcePerSample = true, so a single exported sample has the same layout as several. writeRebinnedDat() always writes the per-sample layout (curves of different length are NaN-padded).
+
+**One file per curve.** doSave() reads the two layout check boxes into perType and perCurve; the combined files are written only when perType is true. When perCurve is true, every curve is passed to the nested writeCurveFile(typeName, sampleName, q, I, dI): file name = pfx + typeName + "_" + sample name, with characters outside [A-Za-z0-9_.-] replaced by "_" and _2, _3, ... appended to names already written in this export (usedNames); rows with a non-finite q (NaN padding of merged curves) are dropped; the file is written by writeDat in the shared-q layout (qLabel, Name, Name_error). typeName is raw_{det}, subtracted_{det}, rebinnedsmoothed_{det}, SAXS_merged, full_merged or large_angle; the sample masks are the same as for the combined files.
 
 ### 14.4 Loading old master tables
 

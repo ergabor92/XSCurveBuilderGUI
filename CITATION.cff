@@ -9,7 +9,6 @@ message: >-
 type: software
 authors:
   - given-names: Gabor
-    name-particle: Gabor
     family-names: Ersek
     affiliation: University of Groningen
     email: ersekgabor92@gmail.com

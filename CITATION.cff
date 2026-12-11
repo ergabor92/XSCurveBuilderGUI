@@ -1,0 +1,22 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: XSCurveBuilderGUI
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Gabor
+    name-particle: Gabor
+    family-names: Ersek
+    affiliation: University of Groningen
+    email: ersekgabor92@gmail.com
+    orcid: 'https://orcid.org/0009-0002-1060-8020'
+repository-code: 'https://github.com/ergabor92/XSCurveBuilderGUI'
+keywords:
+  - SAXS
+  - WAXS
+  - Integrated intensity curves
+  - Labsource

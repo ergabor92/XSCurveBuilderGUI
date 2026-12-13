@@ -13,6 +13,9 @@ authors:
     affiliation: University of Groningen
     email: g.ersek@rug.nl
     orcid: 'https://orcid.org/0009-0002-1060-8020'
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25083754
 repository-code: 'https://github.com/ergabor92/XSCurveBuilderGUI'
 keywords:
   - SAXS
